@@ -7,7 +7,14 @@ public class Round {
     private final ConsoleUi ui;
     private final Deck deck;
 
-    /** Создаёт раунд с заданной колодой и участниками. */
+    /**
+     * Создаёт раунд с заданной колодой и участниками.
+     *
+     * @param player участник, который выбирает ход
+     * @param dealer дилер с фиксированной стратегией
+     * @param ui консоль игры
+     * @param deck колода для раздачи
+     */
     public Round(Player player, Dealer dealer, ConsoleUi ui, Deck deck) {
         this.player = player;
         this.dealer = dealer;
@@ -15,7 +22,11 @@ public class Round {
         this.deck = deck;
     }
 
-    /** Проводит раунд и возвращает его результат для общего счёта. */
+    /**
+     * Проводит раунд и возвращает его результат для общего счёта.
+     *
+     * @return исход раунда
+     */
     public RoundResult play() {
         player.startNewRound();
         dealer.startNewRound();

@@ -17,7 +17,11 @@ public class BlackjackGame {
         this.decks = decks;
     }
 
-    /** Запускает игру со стандартными потоками ввода и вывода. */
+    /**
+     * Запускает игру со стандартными потоками ввода и вывода.
+     *
+     * @param args аргументы командной строки, не используются
+     */
     public static void main(String[] args) {
         ConsoleUi ui = new ConsoleUi(new Scanner(System.in), System.out);
         new BlackjackGame(ui, () -> new Deck(NUMBER_OF_DECKS)).start();

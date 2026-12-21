@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.PrintStream;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -91,8 +92,22 @@ class BlackjackGameTest {
     }
 
     @Test
-    void endOfInputEndsGameCleanly() {
-        String log = play("", deck(Rank.KING, Rank.QUEEN, Rank.NINE, Rank.EIGHT));
+    void mainEndsCleanlyWhenInputIsClosed() {
+        InputStream originalIn = System.in;
+        PrintStream originalOut = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (PrintStream console = new PrintStream(output, true, UTF_8)) {
+            System.setIn(InputStream.nullInputStream());
+            System.setOut(console);
+            BlackjackGame.main(new String[0]);
+        } finally {
+            System.setIn(originalIn);
+            System.setOut(originalOut);
+        }
+        String log = output.toString(UTF_8);
+        assertTrue(log.contains("Добро пожаловать в Блэкджек!"));
+        assertTrue(log.contains("Раунд 1"));
+        assertFalse(log.contains("Раунд 2"));
         assertTrue(log.contains("Спасибо за игру!"));
     }
 }

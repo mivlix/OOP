@@ -8,28 +8,61 @@ import java.util.StringJoiner;
 public class Hand {
     private final List<Card> cards = new ArrayList<>();
 
+    /** Создаёт пустую руку. */
+    public Hand() {
+    }
+
+    /**
+     * Кладёт карту в конец руки.
+     *
+     * @param card полученная карта
+     */
     public void addCard(Card card) {
         cards.add(card);
     }
 
+    /**
+     * Возвращает снимок руки в порядке раздачи.
+     *
+     * @return неизменяемый список карт
+     */
     public List<Card> getCards() {
         return List.copyOf(cards);
     }
 
-    /** Возвращает сумму тех же значений, которые показаны на картах. */
+    /**
+     * Возвращает сумму тех же значений, которые показаны на картах.
+     *
+     * @return сумма очков с учётом стоимости тузов
+     */
     public int getScore() {
         return getEffectiveCardValues().stream().mapToInt(Integer::intValue).sum();
     }
 
+    /**
+     * Проверяет начальную комбинацию.
+     *
+     * @return true, если две карты дают 21 очко
+     */
     public boolean isBlackjack() {
         return cards.size() == 2 && getScore() == 21;
     }
 
+    /**
+     * Проверяет перебор.
+     *
+     * @return true, если сумма очков больше 21
+     */
     public boolean isBust() {
         return getScore() > 21;
     }
 
-    /** Показывает стоимость карты с учётом остальных карт руки. */
+    /**
+     * Показывает стоимость карты с учётом остальных карт руки.
+     *
+     * @param index индекс карты, начиная с нуля
+     * @return название и текущее число очков
+     */
     public String formatCardAt(int index) {
         List<Integer> values = getEffectiveCardValues();
         return cards.get(index).format(values.get(index));

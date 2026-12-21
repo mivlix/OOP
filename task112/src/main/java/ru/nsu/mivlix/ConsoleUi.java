@@ -8,7 +8,12 @@ public class ConsoleUi {
     private final Scanner scanner;
     private final PrintStream out;
 
-    /** Использует указанные потоки для общения с игроком. */
+    /**
+     * Использует указанные потоки для общения с игроком.
+     *
+     * @param scanner источник команд игрока
+     * @param out поток для вывода сообщений
+     */
     public ConsoleUi(Scanner scanner, PrintStream out) {
         this.scanner = scanner;
         this.out = out;

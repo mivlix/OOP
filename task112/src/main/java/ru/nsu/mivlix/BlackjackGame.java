@@ -36,7 +36,7 @@ public class BlackjackGame {
             switch (round.play()) {
                 case PLAYER_WIN -> playerWins++;
                 case DEALER_WIN -> dealerWins++;
-                case DRAW -> draws++;
+                default -> draws++;
             }
             ui.printScore(playerWins, dealerWins, draws);
         } while (ui.askContinue());

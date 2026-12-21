@@ -127,7 +127,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRemainingCardsCount()" class="member-name-link">getRemainingCardsCount</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Проверяет остаток после раздачи.</div>
+</div>
 </div>
 </div>
 </div>
@@ -150,6 +152,10 @@ loadScripts(document, 'script');</script>
 <h3>Deck</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Deck</span><wbr><span class="parameters">(int&nbsp;numberOfDecks)</span></div>
 <div class="block">Создаёт и перемешивает заданное число колод по 52 карты.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>numberOfDecks</code> - количество колод, не меньше одной</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -165,12 +171,21 @@ loadScripts(document, 'script');</script>
 <h3>drawCard</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Card.html" title="class in ru.nsu.mivlix">Card</a></span>&nbsp;<span class="element-name">drawCard</span>()</div>
 <div class="block">Снимает верхнюю карту и возвращает её.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>следующая карта</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getRemainingCardsCount()">
 <h3>getRemainingCardsCount</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getRemainingCardsCount</span>()</div>
+<div class="block">Проверяет остаток после раздачи.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>число карт в колоде</dd>
+</dl>
 </section>
 </li>
 </ul>
